@@ -1,214 +1,256 @@
-# LocaFiara — Plateforme de Location de Véhicules à Madagascar
+<div align="center">
 
-Application web complète de location de véhicules (**Voitures, Motos, Camions**) basée à **Antsirabe (Madagascar)**, développée en **PHP 8 + PDO MySQL**, stylisée avec **Tailwind CSS v4 compilé localement** (100 % fonctionnel hors ligne, sans CDN) et dotée d’une interface client, d’un espace administrateur complet, d’une facturation PDF imprimable et de notifications par e-mail via **PHPMailer**.
+# 🚗 LocaFiara — Location de Véhicules à Madagascar
 
----
+**Plateforme complète de réservation automobile (Voitures, Motos, Camions) · Antsirabe 110 & tout Madagascar**
 
-## Sommaire
+<p>
+  <img src="https://img.shields.io/badge/PHP-8%2B_PDO-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8+ PDO" />
+  <img src="https://img.shields.io/badge/MySQL-LocaFiara-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL LocaFiara" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4_Local-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4 Local" />
+  <img src="https://img.shields.io/badge/Ic%C3%B4nes-Lucide_Hors_Ligne-FF9900?style=for-the-badge" alt="Lucide Hors Ligne" />
+  <img src="https://img.shields.io/badge/Responsive-Mobile_%26_Desktop-067D62?style=for-the-badge" alt="Responsive" />
+</p>
 
-1. [Fonctionnalités principales](#-fonctionnalités-principales)
-2. [Architecture & Technologies](#-architecture--technologies)
-3. [Structure complète du projet](#-structure-complète-du-projet)
-4. [Explication détaillée des fichiers](#-explication-détaillée-des-fichiers)
-5. [Base de données MySQL (LocaFiara)](#-base-de-données-mysql-locafiara)
-6. [Installer ou copier le projet sur un autre PC](#-installer-ou-copier-le-projet-sur-un-autre-pc)
-7. [Compiler Tailwind CSS en local (v4)](#-compiler-tailwind-css-en-local-v4)
-8. [Configuration des e-mails (PHPMailer)](#-configuration-des-e-mails-phpmailer)
-9. [Dépannage rapide](#-dépannage-rapide)
+<p>
+  <a href="#-aper%C3%A7u--fonctionnalit%C3%A9s">✨ Fonctionnalités</a> •
+  <a href="#-architecture--stack-technique">🧱 Architecture</a> •
+  <a href="#-structure-du-projet">📁 Structure</a> •
+  <a href="#-copier--installer-sur-un-autre-pc">🚀 Installation</a> •
+  <a href="#-tailwind-css-en-local-v4">🎨 Tailwind Local</a> •
+  <a href="#-d%C3%A9pannage-rapide">🛠️ Dépannage</a>
+</p>
 
----
-
-## Fonctionnalités principales
-
-### Espace Client
-- **Catalogue filtrable & recherche** (`index.php`, `vehicules.php`) : filtrage par catégorie (`1 = Voiture`, `2 = Moto`, `3 = Camion`), recherche par marque/modèle, affichage des photos stockées en `LONGBLOB` et notes moyennes clients.
-- **Réservation avec calcul en direct** (`reservation.php`) : prise en charge et restitution parmi les villes de Madagascar, calcul automatique du nombre de jours (1er jour inclus), option chauffeur à **20 000 Ar/jour** et aperçu du tarif total / acompte 50 %.
-- **Paiement Mobile Money** (`payer.php`, `traitement_paiement.php`) : règlement à **100 %** ou **acompte 50 %** via MVola, Orange Money ou Airtel Money avec saisie de référence SMS.
-- **Suivi, avis & facture PDF** (`mes_reservations.php`, `traitement_avis.php`, `telecharger_facture.php`) : annulation avant confirmation, dépôt d’avis noté sur 5 étoiles, affichage et impression PDF de la facture officielle `FACT-AAAA-XXXX`.
-- **Authentification complète** (`login.php`, `register.php`, `logout.php`) : inscription avec contrôle de mot de passe fort, connexion par prénom, affichage/masquage du mot de passe (`assets/js/login.js`) et récupération par numéro de téléphone.
-
-### Espace Administrateur
-- **Tableau de bord KPI** (`admin_dashboard.php`) : suivi des réservations, chiffre d’affaires validé, paiements en attente, mise à jour directe du statut des réservations (`en_attente`, `confirmee`, `annulee`).
-- **Gestion de la flotte** (`admin_vehicule.php`) : ajout de véhicules avec upload de photo (`LONGBLOB`), bascule `disponible / indisponible` et suppression sécurisée.
-- **Gestion des chauffeurs** (`admin_drivers.php`) : ajout, changement de disponibilité (`disponible / en_mission`) et suppression.
-- **Validation des paiements & e-mail automatique** (`admin_paiements.php`) : vérification des références SMS ; la validation confirme automatiquement la réservation, génère la facture dans `invoices` et envoie un e-mail de confirmation au client via `config/mail.php`.
-
-### Interface & Exécution Locale
-- **100 % responsive** : menus adaptatifs, barre de recherche mobile dédiée et cartes mobiles sur les écrans d’administration.
-- **Mode clair / sombre persistant** : mémorisé dans `localStorage` (`locafiara_theme`) et synchronisé entre `data-theme="dark"` et la classe Tailwind `.dark`.
-- **Zéro dépendance CDN** : Tailwind CSS v4 compilé localement (`assets/css/tailwind.css`), icônes Lucide locales (`assets/js/lucide.min.js`) et polices locales (`DM Sans`, `Plus Jakarta Sans`).
+</div>
 
 ---
 
-## Architecture & Technologies
+> [!TIP]
+> **100 % autonome en local :** Tailwind CSS v4 (`assets/css/tailwind.css`), les icônes SVG Lucide (`assets/js/lucide.min.js`) et les polices (`assets/fonts/`) sont embarqués localement. Le site fonctionne sur `http://localhost/LocaF/` **sans aucune dépendance CDN externe**.
 
-| Couche | Technologie | Rôle |
+---
+
+## ✨ Aperçu & Fonctionnalités
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🛒 Espace Client</h3>
+      <ul>
+        <li>🔎 <strong>Catalogue & Filtres</strong> : recherche instantanée et filtrage par catégorie (<code>1 = Voiture</code>, <code>2 = Moto</code>, <code>3 = Camion</code>) avec photos <code>LONGBLOB</code>.</li>
+        <li>🧮 <strong>Calculateur en direct</strong> : décompte automatique des jours (<em>1er jour inclus</em>) + option chauffeur à <strong>20 000 Ar/jour</strong>.</li>
+        <li>📱 <strong>Mobile Money</strong> : règlement <strong>100 %</strong> ou <strong>acompte 50 %</strong> via MVola, Orange Money ou Airtel Money.</li>
+        <li>🧾 <strong>Facture PDF officielle</strong> : génération <code>FACT-AAAA-XXXX</code> prête pour impression ou export PDF.</li>
+        <li>⭐ <strong>Avis & Suivi</strong> : historique des réservations, annulation et notation client sur 5 étoiles.</li>
+        <li>🔐 <strong>Compte sécurisé</strong> : inscription hachée, connexion par prénom et récupération par téléphone.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛡️ Espace Administrateur</h3>
+      <ul>
+        <li>📊 <strong>Tableau de bord KPI</strong> : réservations actives, chiffre d’affaires validé et paiements en attente.</li>
+        <li>🚗 <strong>Gestion de la flotte</strong> : ajout de véhicules avec upload d’image <code>LONGBLOB</code>, bascule de disponibilité et suppression.</li>
+        <li>🧑‍✈️ <strong>Gestion des chauffeurs</strong> : ajout, modification de statut (<code>disponible</code> / <code>en_mission</code>) et suppression.</li>
+        <li>💳 <strong>Validation des paiements</strong> : contrôle des références SMS avec validation ou refus en un clic.</li>
+        <li>📧 <strong>E-mail automatique</strong> : confirmation envoyée au client via <strong>PHPMailer</strong> dès validation d’un paiement.</li>
+        <li>🌗 <strong>Design & Dark Mode</strong> : interface responsive (cartes mobiles + tableaux) et thème clair/sombre persistant.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🧱 Architecture & Stack technique
+
+| Couche | Outil / Technologie | Rôle dans le projet |
 | :--- | :--- | :--- |
-| **Serveur Web** | Apache 2 (Kali Linux / XAMPP / LAMP) | Exécution des pages PHP sur `http://localhost/LocaF/` |
-| **Backend** | PHP 8+ (PDO) | Logique métier, sessions, requêtes SQL préparées |
-| **Base de données** | MySQL / MariaDB (`LocaFiara`) | Persistance des utilisateurs, véhicules, réservations, paiements, factures |
-| **CSS & Thème** | Tailwind CSS v4 (`v4.3.3`) | Styles utilitaires compilés localement + dark mode par classe |
-| **Icônes & Polices** | Lucide SVG local + WOFF2 locaux | Rendu complet hors ligne sans appel externe |
-| **Messagerie** | PHPMailer (`libs/`) | Envoi des notifications e-mail SMTP lors de la validation de paiement |
+| 🌐 **Serveur Web** | **Apache 2** *(Kali / LAMP / XAMPP)* | Exécution locale des scripts PHP sur `http://localhost/LocaF/` |
+| ⚙️ **Backend** | **PHP 8+ (PDO)** | Sessions, sécurité, requêtes préparées SQL |
+| 🗄️ **Base de données** | **MySQL / MariaDB** (`LocaFiara`) | Stockage relationnel + photos véhicules en `LONGBLOB` |
+| 🎨 **Design System** | **Tailwind CSS v4.3** *(compilé local)* | Classes utilitaires, responsive mobile-first & dark mode `.dark` |
+| 🧩 **Icônes & Polices** | **Lucide JS local + WOFF2** | Icônes SVG et typographies `DM Sans` & `Plus Jakarta Sans` hors ligne |
+| ✉️ **Notifications** | **PHPMailer** (`libs/`) | Envoi SMTP des reçus et confirmations de réservation |
 
 ---
 
-## Structure complète du projet
+## 📁 Structure du projet
 
 ```text
-LocaF/
-├── README.md                      # Documentation complète du projet
-├── install_local.sh               # Script d'installation des polices locales + compilation Tailwind
+📦 LocaF/
+├── 📄 README.md                       # Documentation complète du projet
+├── ⚡ install_local.sh                # Télécharge les polices locales + recompile Tailwind CSS v4
 │
-├── config/
-│   ├── db.php                     # Connexion PDO à la base MySQL LocaFiara
-│   └── mail.php                   # Configuration SMTP PHPMailer (envoyerMailLocaFiara)
+├── ⚙️ config/
+│   ├── db.php                         # Connexion PDO MySQL (base LocaFiara)
+│   └── mail.php                       # Fonction envoyerMailLocaFiara() via PHPMailer SMTP
 │
-├── includes/
-│   ├── header.php                 # En-tête client (navigation 2 barres, recherche, dark mode)
-│   ├── admin_header.php           # En-tête admin (contrôle rôle admin, onglets gestion)
-│   └── footer.php                 # Pied de page global, init Lucide & sync dark mode
+├── 🧩 includes/
+│   ├── header.php                     # En-tête client (2 barres Amazon, recherche, thème, menu mobile)
+│   ├── admin_header.php               # En-tête admin (vérification rôle admin + onglets de gestion)
+│   └── footer.php                     # Pied de page global, init Lucide & sync MutationObserver .dark
 │
-├── assets/
+├── 🎨 assets/
 │   ├── css/
-│   │   ├── input.css              # Source Tailwind v4 (@import, @custom-variant dark, @source, @theme)
-│   │   └── tailwind.css           # Feuille CSS compilée localement (chargée par PHP)
+│   │   ├── input.css                  # Source Tailwind v4 (@import, @custom-variant dark, @source, @theme)
+│   │   └── tailwind.css               # CSS compilé et minifié (prêt hors ligne)
 │   ├── fonts/
-│   │   ├── dm-sans.woff2          # Police principale DM Sans (téléchargée par install_local.sh)
-│   │   └── plus-jakarta-sans.woff2# Police titres Plus Jakarta Sans
+│   │   ├── dm-sans.woff2              # Police corps de texte (installée via install_local.sh)
+│   │   └── plus-jakarta-sans.woff2    # Police titres (installée via install_local.sh)
 │   ├── image/
-│   │   └── IMG_5855.WEBP          # Visuel panoramique du Hero d'accueil
+│   │   └── IMG_5855.WEBP              # Image panoramique du Hero d'accueil
 │   └── js/
-│       ├── lucide.min.js          # Moteur d'icônes SVG Lucide hors ligne
-│       ├── theme.js               # Gestion du bouton Soleil/Lune (locafiara_theme)
-│       ├── menu.js                # Ouverture/fermeture du menu burger mobile (#main-nav.open)
-│       └── login.js               # Affichage/masquage du mot de passe (#togglePassword)
+│       ├── lucide.min.js              # Moteur local d'icônes SVG Lucide (zéro CDN)
+│       ├── theme.js                   # Bascule clair/sombre persistante (localStorage)
+│       ├── menu.js                    # Ouverture/fermeture du menu burger (#main-nav.open)
+│       └── login.js                   # Affichage/masquage du mot de passe (#togglePassword)
 │
-├── libs/                          # Bibliothèque PHPMailer (SMTP / Exception)
+├── 📬 libs/                           # Noyau PHPMailer (PHPMailer.php, SMTP.php, Exception.php)
 │
-├── index.php                      # Page d'accueil (Hero + 4 cartes catégories + flotte disponible)
-├── vehicules.php                  # Catalogue filtrable par catégorie, recherche et tri
-├── reservation.php                # Fiche véhicule + calculateur temps réel (jours & chauffeur)
-├── traitement_reservation.php     # Enregistrement POST d'une nouvelle réservation
-├── mes_reservations.php           # Espace client : suivi, annulation, paiement, avis, facture
-├── annuler_reservation.php        # Annulation d'une réservation en attente
-├── payer.php                      # Formulaire Mobile Money (MVola / Orange / Airtel + référence)
-├── traitement_paiement.php        # Enregistrement POST de la transaction en attente de validation
-├── telecharger_facture.php        # Facture officielle HTML & impression PDF
-├── traitement_avis.php            # Enregistrement d'un avis client (note + commentaire)
+├── 🏠 index.php                       # Accueil (Hero + 4 cartes catégories + flotte disponible)
+├── 🚘 vehicules.php                   # Catalogue complet avec filtres, recherche & tri
+├── 📅 reservation.php                 # Fiche véhicule & calculateur de tarif en direct
+├── 📝 traitement_reservation.php      # Enregistrement sécurisé d'une réservation
+├── 📋 mes_reservations.php            # Suivi client, paiement, avis & facture PDF
+├── ❌ annuler_reservation.php         # Annulation d'une réservation en attente
+├── 💳 payer.php                       # Formulaire Mobile Money (MVola / Orange / Airtel)
+├── ✅ traitement_paiement.php         # Soumission de référence transaction SMS
+├── 🧾 telecharger_facture.php         # Facture officielle HTML & impression PDF
+├── ⭐ traitement_avis.php             # Publication des avis clients vérifiés
 │
-├── login.php                      # Connexion client/admin + récupération mot de passe par téléphone
-├── register.php                   # Inscription nouveau compte client (hash bcrypt/argon2)
-├── logout.php                     # Destruction de session et redirection
+├── 🔐 login.php                       # Connexion + récupération de mot de passe par téléphone
+├── 🆕 register.php                    # Création de compte client sécurisée
+├── 🚪 logout.php                      # Fermeture de session
 │
-├── admin_dashboard.php            # Tableau de bord admin : KPIs & gestion des réservations
-├── admin_vehicule.php             # CRUD véhicules + upload photo BLOB
-├── admin_drivers.php              # CRUD chauffeurs & statut disponibilité
-└── admin_paiements.php            # Validation/refus des paiements + facture + mail client
+└── 🛠️ Administration
+    ├── admin_dashboard.php            # KPIs globaux & gestion des statuts de réservation
+    ├── admin_vehicule.php             # Ajout/suppression véhicules & upload BLOB
+    ├── admin_drivers.php              # Gestion des chauffeurs & disponibilités
+    └── admin_paiements.php            # Validation paiements + facture + envoi e-mail
 ```
 
 ---
 
-## Explication détaillée des fichiers
+## 🔍 Explication détaillée du code
 
-### 1. Configuration & Sécurité (`config/`)
-- **`config/db.php`** : établit la connexion PDO en `utf8mb4` vers `$dbname = 'LocaFiara'` avec `ATTR_ERRMODE => ERRMODE_EXCEPTION` et désactive l’émulation des requêtes préparées pour bloquer les injections SQL.
-- **`config/mail.php`** : charge PHPMailer depuis `libs/` et expose la fonction `envoyerMailLocaFiara($destinataire, $nom, $sujet, $corpsHtml)` appelée dans `admin_paiements.php` dès qu’un paiement est validé.
+### 1. 🔐 Connexion Base de Données & Sécurité (`config/db.php`)
+- Utilise **PDO** avec `PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION` et `PDO::ATTR_EMULATE_PREPARES => false`.
+- Toutes les requêtes dynamiques utilisent des **requêtes préparées** (`prepare()` / `execute()`) et toutes les sorties HTML passent par `htmlspecialchars()` pour bloquer les failles SQLi et XSS.
 
-### 2. Gabarits & Scripts Front (`includes/` & `assets/`)
-- **`includes/header.php`** et **`includes/admin_header.php`** : appliquent le thème sombre **avant le premier rendu** pour éviter tout flash blanc, chargent `assets/css/tailwind.css` et `assets/js/lucide.min.js`, puis montent la barre de navigation responsive.
-- **`includes/footer.php`** : déclenche `lucide.createIcons()` pour transformer chaque balise `<i data-lucide="...">` en `<svg>` local, et utilise un `MutationObserver` sur `data-theme` pour maintenir la classe `.dark` synchronisée avec `assets/js/theme.js`.
+### 2. 🌗 Thème Sombre & Icônes Hors Ligne (`includes/`)
+- **Anti-flash au chargement** : un script inline dans `header.php` et `admin_header.php` lit `localStorage.getItem('locafiara_theme')` avant le rendu du `<body>`.
+- **Synchronisation automatique** : `includes/footer.php` observe l’attribut `data-theme` (géré par `assets/js/theme.js`) via `MutationObserver` et bascule la classe Tailwind `.dark`.
+- **Icônes locales** : `assets/js/lucide.min.js` expose `window.lucide.createIcons()` et remplace chaque `<i data-lucide="...">` par son `<svg>` vectoriel sans accès Internet.
 
-### 3. Parcours Client & Calcul des Tarifs
-- Dans **`reservation.php`**, le JavaScript côté client calcule `jours = max(1, diffEnJours + 1)` (premier jour inclus), multiplie par `prix_par_jour`, ajoute `20 000 Ar × jours` si un chauffeur est sélectionné, et affiche le total + l’acompte 50 %.
-- Dans **`telecharger_facture.php`**, la facture récupère toutes les jointures (`reservations`, `users`, `vehicles`, `drivers`, `payments`, `invoices`) et masque les boutons d’action grâce aux classes `print:hidden` lors de l’export PDF (`window.print()`).
-
----
-
-## Base de données MySQL (`LocaFiara`)
-
-La base `LocaFiara` (sensible à la casse sous Linux) contient les tables suivantes :
-- **`users`** : `id, nom, prenom, email, telephone, password, role ('client' | 'admin')`
-- **`categories`** : `id (1=Voiture, 2=Moto, 3=Camion), nom`
-- **`vehicles`** : `id, category_id, immatriculation, marque, modele, prix_par_jour, statut, photo (LONGBLOB)`
-- **`drivers`** : `id, nom, prenom, telephone, statut ('disponible' | 'en_mission')`
-- **`reservations`** : `id, user_id, vehicle_id, driver_id, date_debut, date_fin, montant_total, statut_reservation, created_at`
-- **`payments`** : `id, reservation_id, mode_paiement, type_paiement, reference_transaction, montant, statut_paiement, date_paiement`
-- **`invoices`** : `id, reservation_id, numero_facture, montant_ttc, date_emission`
-- **`reviews`** : `id, reservation_id, note, commentaire, date_avis`
+### 3. 🧮 Calculateur de Réservation & Facturation
+- **`reservation.php`** calcule automatiquement la durée (`1er jour inclus`), ajoute l’option chauffeur (`20 000 Ar/jour`) et affiche en direct le total TTC ainsi que l’acompte de 50 %.
+- **`telecharger_facture.php`** assemble les tables `reservations`, `users`, `vehicles`, `drivers`, `payments` et `invoices`, et masque l’interface grâce aux utilitaires `print:hidden` lors de l’impression PDF.
 
 ---
 
-## Installer ou copier le projet sur un autre PC
+## 🗄️ Base de données MySQL (`LocaFiara`)
 
-Suivez ces étapes pour déployer une copie exacte du site sur une nouvelle machine (**Kali Linux / Ubuntu / Debian** ou **Windows XAMPP**) :
+> [!IMPORTANT]
+> Sous **Linux**, MySQL est sensible à la casse : la base doit se nommer exactement **`LocaFiara`** (avec un `L` et un `F` majuscules), comme configuré dans `config/db.php`.
 
-### 1. Copier les fichiers du projet
-Copiez l’intégralité du dossier `LocaF/` (y compris `libs/`, `assets/image/`, `config/mail.php`, etc.) vers le répertoire du serveur web :
-- **Linux (Apache2 / symlink)** : `/var/www/html/LocaF` (ou liez `~/Bureau/LocaF` vers `/var/www/html/LocaF`).
-- **Windows (XAMPP / Laragon)** : `C:\xampp\htdocs\LocaF\`.
+<details>
+<summary><strong>📋 Voir la structure des 8 tables MySQL</strong></summary>
 
-### 2. Exporter puis importer la base de données
-1. Sur le PC d’origine, exportez la base depuis **phpMyAdmin** (onglet *Exporter* -> format SQL -> `LocaFiara.sql`) ou via terminal :
-   ```bash
-   mysqldump -u root -p LocaFiara > LocaFiara.sql
-   ```
-2. Sur le nouveau PC, créez la base `LocaFiara` (interclassement `utf8mb4_general_ci`) et importez `LocaFiara.sql` :
-   ```bash
-   mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS LocaFiara CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-   mysql -u root -p LocaFiara < LocaFiara.sql
-   ```
+| Table | Colonnes principales | Rôle |
+| :--- | :--- | :--- |
+| `users` | `id, nom, prenom, email, telephone, password, role` | Comptes clients et administrateurs |
+| `categories` | `id, nom` | `1 = Voiture`, `2 = Moto`, `3 = Camion` |
+| `vehicles` | `id, category_id, immatriculation, marque, modele, prix_par_jour, statut, photo` | Flotte & photos en `LONGBLOB` |
+| `drivers` | `id, nom, prenom, telephone, statut` | Chauffeurs disponibles ou en mission |
+| `reservations` | `id, user_id, vehicle_id, driver_id, date_debut, date_fin, montant_total, statut_reservation` | Dossiers de location |
+| `payments` | `id, reservation_id, mode_paiement, type_paiement, reference_transaction, montant, statut_paiement` | Transactions Mobile Money |
+| `invoices` | `id, reservation_id, numero_facture, montant_ttc, date_emission` | Factures officielles générées |
+| `reviews` | `id, reservation_id, note, commentaire, date_avis` | Avis vérifiés après location |
 
-### 3. Adapter les accès locaux
-Ouvrez `config/db.php` et vérifiez :
+</details>
+
+---
+
+## 🚀 Copier & installer sur un autre PC
+
+Suivez ces **4 étapes** pour dupliquer et exécuter le site sur n’importe quel ordinateur (**Kali Linux / Ubuntu / Windows XAMPP**) :
+
+### Étape 1 — Copier le dossier `LocaF/`
+Copiez l’ensemble du répertoire `LocaF/` (y compris `libs/`, `assets/image/` et `config/mail.php`) :
+- **Linux (Apache2)** : placez-le dans `/var/www/html/LocaF` *(ou créez un lien symbolique depuis `~/Bureau/LocaF`)*.
+- **Windows (XAMPP)** : placez-le dans `C:\xampp\htdocs\LocaF\`.
+
+### Étape 2 — Exporter puis importer la base `LocaFiara`
+```bash
+# 1. Sur le PC source : exporter la base
+mysqldump -u root -p LocaFiara > LocaFiara.sql
+
+# 2. Sur le nouveau PC : créer puis importer la base
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS LocaFiara CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -p LocaFiara < LocaFiara.sql
+```
+
+### Étape 3 — Configurer `config/db.php`
 ```php
 $host = 'localhost';
 $dbname = 'LocaFiara';
 $username = 'root';
-$password = ''; // Mot de passe MySQL de la machine cible
+$password = ''; // Renseignez le mot de passe MySQL du poste cible si défini
 ```
 
-### 4. Finaliser les polices et droits d’accès (Linux)
+### Étape 4 — Polices locales, Tailwind & Services
 ```bash
 cd /chemin/vers/LocaF
 bash install_local.sh
 sudo systemctl start apache2 mysql
 ```
-Ouvrez ensuite votre navigateur sur : **`http://localhost/LocaF/`**
+👉 Ouvrez ensuite : **`http://localhost/LocaF/`**
 
 ---
 
-## Compiler Tailwind CSS en local (v4)
+## 🎨 Tailwind CSS en local (v4)
 
-Le fichier `assets/css/tailwind.css` fourni dans le projet est déjà prêt à l’emploi. Si vous ajoutez ou modifiez des classes Tailwind dans vos fichiers `.php`, recompilez-le avec votre binaire **Tailwind CSS v4** :
+Le CSS compilé (`assets/css/tailwind.css`) est déjà prêt. Si vous modifiez ou ajoutez des classes Tailwind dans vos fichiers `.php`, recompilez avec votre CLI **Tailwind CSS v4** :
 
-- **Surveillance automatique pendant le développement** :
-  ```bash
-  tailwindcss -i assets/css/input.css -o assets/css/tailwind.css --watch
-  ```
-- **Compilation unique minifiée pour la production** :
-  ```bash
-  tailwindcss -i assets/css/input.css -o assets/css/tailwind.css --minify
-  ```
+```bash
+# 👀 Mode surveillance automatique pendant vos modifications
+tailwindcss -i assets/css/input.css -o assets/css/tailwind.css --watch
 
-> **Note importante sur `input.css`** : la directive `@custom-variant dark (&:where(.dark, .dark *));` garantit que les classes `dark:...` suivent le bouton thème de l’utilisateur plutôt que uniquement les préférences système.
+# 📦 Compilation unique minifiée pour la mise en production
+tailwindcss -i assets/css/input.css -o assets/css/tailwind.css --minify
+```
 
----
-
-## Configuration des e-mails (PHPMailer)
-
-Lorsqu’un administrateur valide un paiement dans `admin_paiements.php`, `envoyerMailLocaFiara()` est déclenchée :
-1. Vérifiez que le dossier `libs/` contient bien les fichiers PHPMailer (`PHPMailer.php`, `SMTP.php`, `Exception.php`).
-2. Dans `config/mail.php`, utilisez une adresse SMTP valide (par exemple un **mot de passe d’application Google** à 16 caractères si vous passez par Gmail SMTP sur le port `587` TLS).
+> [!NOTE]
+> `assets/css/input.css` inclut `@custom-variant dark (&:where(.dark, .dark *));` afin que le mode sombre réponde au bouton thème du site et non uniquement au thème de l’OS.
 
 ---
 
-## Dépannage rapide
+## 📧 Configuration des e-mails (PHPMailer)
 
-- **Les styles ou le menu mobile ne changent pas après modification** : videz le cache du navigateur avec `Ctrl + Shift + R` et vérifiez que `tailwindcss -i assets/css/input.css -o assets/css/tailwind.css --minify` a bien été exécuté.
-- **Erreur `SQLSTATE[HY000]` ou base introuvable** : vérifiez que le service MySQL est démarré (`sudo systemctl status mysql`) et que le nom de la base est exactement `LocaFiara` dans `config/db.php`.
-- **Icônes invisibles** : vérifiez la présence de `assets/js/lucide.min.js` et que `includes/footer.php` est bien inclus en bas de page.
+Lors de la validation d’un paiement dans `admin_paiements.php`, `envoyerMailLocaFiara()` envoie automatiquement un e-mail de confirmation au client :
+1. Vérifiez la présence des fichiers PHPMailer dans `libs/`.
+2. Dans `config/mail.php`, configurez votre hôte SMTP (port `587` TLS) et un **mot de passe d’application** (16 caractères si vous utilisez Gmail).
 
 ---
 
-© 2026 **LocaFiara Madagascar** — Antsirabe 110.
+## 🛠️ Dépannage rapide
+
+<details>
+<summary><strong>❓ Cliquez ici en cas de problème courant</strong></summary>
+
+| Symptôme | Cause fréquente | Solution |
+| :--- | :--- | :--- |
+| 🎨 **Styles non mis à jour** | Cache navigateur ou CSS non recompilé | Faites `Ctrl + Shift + R` et lancez `tailwindcss -i assets/css/input.css -o assets/css/tailwind.css --minify` |
+| 🛢️ **Erreur `SQLSTATE[HY000]`** | Service MySQL arrêté ou casse incorrecte | Lancez `sudo systemctl start mysql` et vérifiez `LocaFiara` dans `config/db.php` |
+| 🧩 **Icônes invisibles** | Script local manquant | Vérifiez la présence de `assets/js/lucide.min.js` et l’inclusion de `includes/footer.php` |
+| ✉️ **E-mail non envoyé** | Identifiants SMTP invalides | Vérifiez le mot de passe d’application et le port `587` dans `config/mail.php` |
+
+</details>
+
+---
+
+<div align="center">
+
+**© 2026 LocaFiara Madagascar** · Antsirabe 110 · Fait avec ❤️ en PHP, MySQL & Tailwind CSS v4 Local
+
+</div>
